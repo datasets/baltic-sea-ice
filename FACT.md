@@ -28,3 +28,5 @@ Mild in the latest 30 with FMI's 115,000 limit: 13
 SMHI against the Agency, winters 2018 to 2025: 175, 88, 37, 127, 93, 81, 135 and 85 thousand square km in both (`archive/smhi-winters.csv`). For 2015 they differ: SMHI's report gives 44,000 square km, the Agency 51,000. SMHI says it used a coarser grid before 2019 (https://www.smhi.se/klimat/klimatet-da-och-nu/klimatindikatorer/is-och-snotacke/havsis).
 
 The Finnish Meteorological Institute lists the same 181,000 for 2025-26 (https://en.ilmatieteenlaitos.fi/ice-winter-2025-2026) and calls it average. Its website terms do not allow data to be copied from its pages into other online services, so no script reads them and the figure here is SMHI's.
+
+Severe winters: 74 of 180 in 1720-1899, 21 of 97 in 1900-1996, 1 of 30 in 1997-2026; 1757-1816 is the highest 60 (30). Ten-winter averages: 1930-1939 116,900; 2017-2026 109,000; lowest 95,000 (2014-2023). Seinä and Palosuo 1993 (https://helda.helsinki.fi/handle/10138/157392) give the 420,000 area "to the line Grimstad-Skagen", are not certain of full cover in 1947, and give 1838 as 410,000.

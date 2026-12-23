@@ -87,7 +87,7 @@
           {
             "name": "share_of_sea_percent",
             "type": "number",
-            "description": "The same as a percentage of the sea, taken as 420,000 square km including the Kattegat."
+            "description": "The same as a percentage of the sea, taken as 420,000 square km including the Kattegat and part of the Skagerrak."
           },
           {
             "name": "winter_class",
@@ -203,7 +203,7 @@
     {
       "name": "ice-by-winter",
       "title": "Baltic Sea ice now peaks at about a third of the sea on average, down from over half before 1900",
-      "description": "Each bar is the largest area covered by ice that winter; the black line is the average of the past 30 winters. That average is now about 136,000 square km, the lowest since the record began in 1720. The blue bars are the 16 winters when ice covered the whole sea, the last in 1947. The smallest peak, 37,000, was in 2020.",
+      "description": "Each bar is the largest area covered by ice that winter; the black line is the average of the past 30 winters. That average is now about 136,000 square km, the lowest since the record began in 1720. The blue bars are the 16 winters counted as covering the whole sea, the last in 1947. The smallest peak, 37,000, was in 2020.",
       "resources": [
         "winters"
       ],
@@ -339,7 +339,7 @@
               "dy": -6,
               "fontSize": 12,
               "color": "#111827",
-              "text": "1947: last time the whole sea froze"
+              "text": "1947: last winter counted as full cover"
             },
             "encoding": {
               "y": {
@@ -353,8 +353,8 @@
     },
     {
       "name": "severe-and-mild-winters",
-      "title": "Only 1 of the past 30 Baltic winters was severe; from 1757 to 1816, half of them were",
-      "description": "Each bar is 30 winters, sorted by how far the ice reached. In a severe winter it covers at least 270,000 square km, almost two-thirds of the sea; in a mild one, less than 130,000, under a third. Of the 30 winters to 2026, 16 were mild and one, 2010–11, was severe. The limits are the European Environment Agency's.",
+      "title": "Only 1 of the past 30 Baltic winters was severe; before 1900, about four in ten were",
+      "description": "Each bar is 30 winters, sorted by how far the ice reached. In a severe winter it covers at least 270,000 square km, almost two-thirds of the sea; in a mild one, less than 130,000, under a third. From 1757 to 1816, half were severe, the most of any 60 winters. Of the 30 to 2026, 16 were mild and one, 2010–11, was severe. The limits are the European Environment Agency's.",
       "resources": [
         "by-period"
       ],
