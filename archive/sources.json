@@ -1,0 +1,12 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "eea-baltic-ice.csv",
+      "url": "https://www.eea.europa.eu/en/analysis/indicators/arctic-and-baltic-sea-ice/maximum-extent-of-ice/@@download/file",
+      "bytes": 6029,
+      "sha256": "4e43f4c0f40fdcb1261b96f503f79f658279363151fed8abaf8d520e75b349a1"
+    }
+  ]
+}

@@ -1,0 +1,519 @@
+{
+  "name": "baltic-sea-ice",
+  "title": "Baltic Sea Ice Extent by Winter",
+  "description": "The largest area of the Baltic Sea covered by ice each winter since 1720. In the past 30 winters it averaged about a third of the sea, the lowest on record; before 1900 it was more than half.",
+  "keywords": [
+    "baltic sea ice",
+    "baltic sea ice extent",
+    "maximum ice extent",
+    "sea ice",
+    "ice winters",
+    "severe winters",
+    "finland",
+    "sweden",
+    "climate change indicator"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Finnish Meteorological Institute, published by the European Environment Agency: Maximum extent of ice cover in the Baltic Sea",
+      "path": "https://www.eea.europa.eu/en/analysis/indicators/arctic-and-baltic-sea-ice/maximum-extent-of-ice"
+    },
+    {
+      "title": "SMHI, Havsis vintern 2025-2026 (winter 2025-26)",
+      "path": "https://www.smhi.se/klimat/klimatet-da-och-nu/arets-vatten/vattenaret/2026-09-23-havsis-vintern-2025-2026"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 800,
+    "gate": {
+      "minRows": 307,
+      "key": "year",
+      "maxKeyLoss": 0,
+      "resources": {
+        "data/baltic-sea-ice.csv": {
+          "minRows": 307,
+          "key": "year",
+          "maxKeyLoss": 0,
+          "dateField": "year"
+        },
+        "data/by-period.csv": {
+          "minRows": 10,
+          "key": "period_number",
+          "maxKeyLoss": 0,
+          "dateField": "last_year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/baltic-sea-ice.csv",
+      "name": "winters",
+      "title": "Largest ice area each winter since 1720",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year the winter ended: 1720 is the winter of 1719-20.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "winter",
+            "type": "string",
+            "description": "The winter, such as 2025-26."
+          },
+          {
+            "name": "max_ice_km2",
+            "type": "integer",
+            "description": "Largest area covered by ice on any day of the winter, in square kilometres."
+          },
+          {
+            "name": "share_of_sea_percent",
+            "type": "number",
+            "description": "The same as a percentage of the sea, taken as 420,000 square km including the Kattegat."
+          },
+          {
+            "name": "winter_class",
+            "type": "string",
+            "description": "mild (under 130,000 square km), severe (270,000 or more) or average (between), using the European Environment Agency's limits.",
+            "constraints": {
+              "enum": [
+                "mild",
+                "average",
+                "severe"
+              ]
+            }
+          },
+          {
+            "name": "average_30_winters_km2",
+            "type": "integer",
+            "description": "Average over the 30 winters ending in this one, in square kilometres. Blank before 1749."
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "description": "reconstruction (to 1940: worked out from written records and air temperatures) or ice service (from 1941: Finnish ice service charts, later with satellites).",
+            "constraints": {
+              "enum": [
+                "reconstruction",
+                "ice service"
+              ]
+            }
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "EEA/FMI (Finnish Meteorological Institute, published by the European Environment Agency) or SMHI (the Swedish weather service, for the latest winter).",
+            "constraints": {
+              "enum": [
+                "EEA/FMI",
+                "SMHI"
+              ]
+            }
+          }
+        ],
+        "primaryKey": "year"
+      }
+    },
+    {
+      "path": "data/by-period.csv",
+      "name": "by-period",
+      "title": "Average ice area and mild and severe winters, in ten 30-winter periods",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "period_number",
+            "type": "integer",
+            "description": "1 is the oldest period, 10 the latest.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "description": "First and last year of the 30 winters, counted back from the latest one."
+          },
+          {
+            "name": "first_year",
+            "type": "integer",
+            "description": "Year the first winter ended."
+          },
+          {
+            "name": "last_year",
+            "type": "integer",
+            "description": "Year the last winter ended."
+          },
+          {
+            "name": "average_max_ice_km2",
+            "type": "integer",
+            "description": "Average of the 30 winters' largest ice areas, in square kilometres."
+          },
+          {
+            "name": "average_share_of_sea_percent",
+            "type": "number",
+            "description": "The same as a percentage of the sea (420,000 square km)."
+          },
+          {
+            "name": "mild_winters",
+            "type": "integer",
+            "description": "Winters with less than 130,000 square km of ice."
+          },
+          {
+            "name": "average_winters",
+            "type": "integer",
+            "description": "Winters in between."
+          },
+          {
+            "name": "severe_winters",
+            "type": "integer",
+            "description": "Winters with 270,000 square km of ice or more."
+          },
+          {
+            "name": "winters_whole_sea_frozen",
+            "type": "integer",
+            "description": "Winters when ice covered the whole sea (420,000 square km)."
+          }
+        ],
+        "primaryKey": "period_number"
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "ice-by-winter",
+      "title": "Baltic Sea ice now peaks at about a third of the sea on average, down from over half before 1900",
+      "description": "Each bar is the largest area covered by ice that winter; the black line is the average of the past 30 winters. That average is now about 136,000 square km, the lowest since the record began in 1720. The blue bars are the 16 winters when ice covered the whole sea, the last in 1947. The smallest peak, 37,000, was in 2020.",
+      "resources": [
+        "winters"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 400,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.max_ice_km2)/1000",
+            "as": "k"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d",
+              "values": [
+                1750,
+                1800,
+                1850,
+                1900,
+                1950,
+                2000
+              ],
+              "grid": false
+            },
+            "scale": {
+              "domainMin": 1716,
+              "nice": false,
+              "zero": false,
+              "padding": 4
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "size": 2
+            },
+            "encoding": {
+              "y": {
+                "field": "k",
+                "type": "quantitative",
+                "title": "Largest ice area that winter (thousand square km)",
+                "scale": {
+                  "domain": [
+                    0,
+                    450
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "values": [
+                    0,
+                    100,
+                    200,
+                    300,
+                    400
+                  ],
+                  "tickSize": 0,
+                  "domain": false
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.k >= 420",
+                  "value": "#7ea2f3"
+                },
+                "value": "#d3d7de"
+              },
+              "tooltip": [
+                {
+                  "field": "winter",
+                  "title": "Winter"
+                },
+                {
+                  "field": "max_ice_km2",
+                  "title": "Largest ice area (square km)",
+                  "format": ","
+                },
+                {
+                  "field": "share_of_sea_percent",
+                  "title": "Share of the sea (%)"
+                },
+                {
+                  "field": "winter_class",
+                  "title": "Class"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.average_30_winters_km2 != null && datum.average_30_winters_km2 !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.average_30_winters_km2)/1000",
+                "as": "m"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "color": "#111827",
+              "strokeWidth": 3
+            },
+            "encoding": {
+              "y": {
+                "field": "m",
+                "type": "quantitative"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1947"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "dy": -6,
+              "fontSize": 12,
+              "color": "#111827",
+              "text": "1947: last time the whole sea froze"
+            },
+            "encoding": {
+              "y": {
+                "field": "k",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-and-mild-winters",
+      "title": "Only 1 of the past 30 Baltic winters was severe; from 1757 to 1816, half of them were",
+      "description": "Each bar is 30 winters, sorted by how far the ice reached. In a severe winter it covers at least 270,000 square km, almost two-thirds of the sea; in a mild one, less than 130,000, under a third. Of the 30 winters to 2026, 16 were mild and one, 2010–11, was severe. The limits are the European Environment Agency's.",
+      "resources": [
+        "by-period"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.severe_winters)",
+            "as": "Severe"
+          },
+          {
+            "calculate": "toNumber(datum.average_winters)",
+            "as": "Average"
+          },
+          {
+            "calculate": "toNumber(datum.mild_winters)",
+            "as": "Mild"
+          },
+          {
+            "fold": [
+              "Severe",
+              "Average",
+              "Mild"
+            ],
+            "as": [
+              "kind",
+              "n"
+            ]
+          },
+          {
+            "calculate": "datum.kind === 'Severe' ? 0 : datum.kind === 'Average' ? datum.Severe : datum.Severe + datum.Average",
+            "as": "x0"
+          },
+          {
+            "calculate": "datum.x0 + datum.n",
+            "as": "x1"
+          },
+          {
+            "calculate": "(datum.x0 + datum.x1) / 2",
+            "as": "mid"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "period",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "period_number",
+              "op": "max",
+              "order": "ascending"
+            },
+            "axis": {
+              "ticks": false,
+              "domain": false,
+              "labelFontSize": 12
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "height": {
+                "band": 0.78
+              }
+            },
+            "encoding": {
+              "x": {
+                "field": "x0",
+                "type": "quantitative",
+                "title": "Number of winters",
+                "scale": {
+                  "domain": [
+                    0,
+                    30
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "values": [
+                    0,
+                    5,
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                  ],
+                  "grid": false
+                }
+              },
+              "x2": {
+                "field": "x1"
+              },
+              "color": {
+                "field": "kind",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Severe",
+                    "Average",
+                    "Mild"
+                  ],
+                  "range": [
+                    "#2563eb",
+                    "#dfe2e7",
+                    "#8b929d"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "labelFontSize": 12,
+                  "symbolType": "square"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "period",
+                  "title": "Winters"
+                },
+                {
+                  "field": "kind",
+                  "title": "Class"
+                },
+                {
+                  "field": "n",
+                  "title": "Number"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "fontSize": 12
+            },
+            "encoding": {
+              "x": {
+                "field": "mid",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "n"
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.kind === 'Severe'",
+                  "value": "#ffffff"
+                },
+                "value": "#111827"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
