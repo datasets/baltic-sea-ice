@@ -364,6 +364,10 @@
         "height": 380,
         "transform": [
           {
+            "calculate": "toNumber(datum.period_number)",
+            "as": "pn"
+          },
+          {
             "calculate": "toNumber(datum.severe_winters)",
             "as": "Severe"
           },
@@ -405,7 +409,7 @@
             "type": "nominal",
             "title": null,
             "sort": {
-              "field": "period_number",
+              "field": "pn",
               "op": "max",
               "order": "ascending"
             },
