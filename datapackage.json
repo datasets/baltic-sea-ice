@@ -260,7 +260,7 @@
                 "scale": {
                   "domain": [
                     0,
-                    450
+                    460
                   ],
                   "nice": false
                 },
@@ -277,10 +277,6 @@
                 }
               },
               "color": {
-                "condition": {
-                  "test": "datum.k >= 420",
-                  "value": "#7ea2f3"
-                },
                 "value": "#d3d7de"
               },
               "tooltip": [
@@ -303,6 +299,64 @@
                 }
               ]
             }
+          },
+          {
+            "mark": {
+              "type": "bar",
+              "size": 3
+            },
+            "encoding": {
+              "y": {
+                "field": "k",
+                "type": "quantitative",
+                "title": "Largest ice area that winter (thousand square km)",
+                "scale": {
+                  "domain": [
+                    0,
+                    450
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "values": [
+                    0,
+                    100,
+                    200,
+                    300,
+                    400
+                  ],
+                  "tickSize": 0,
+                  "domain": false
+                }
+              },
+              "color": {
+                "value": "#7ea2f3"
+              },
+              "tooltip": [
+                {
+                  "field": "winter",
+                  "title": "Winter"
+                },
+                {
+                  "field": "max_ice_km2",
+                  "title": "Largest ice area (square km)",
+                  "format": ","
+                },
+                {
+                  "field": "share_of_sea_percent",
+                  "title": "Share of the sea (%)"
+                },
+                {
+                  "field": "winter_class",
+                  "title": "Class"
+                }
+              ]
+            },
+            "transform": [
+              {
+                "filter": "datum.k >= 420"
+              }
+            ]
           },
           {
             "transform": [
@@ -334,9 +388,9 @@
             ],
             "mark": {
               "type": "text",
-              "align": "left",
-              "dx": 8,
-              "dy": -6,
+              "align": "right",
+              "dx": 6,
+              "dy": -10,
               "fontSize": 12,
               "color": "#111827",
               "text": "1947: last winter counted as full cover"
